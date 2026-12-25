@@ -7,6 +7,19 @@
 [![Camera](https://img.shields.io/badge/MiuiCamera-HyperOS%20Port-orange?style=flat-square)](https://github.com/WibuRachSapphireTree/vendor_xiaomi_miuicamera-sapphire)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green?style=flat-square)](https://www.apache.org/licenses/LICENSE-2.0)
 
+
+## Branch `lineage-20` (Android 13)
+
+For ArrowOS 13.1 and Bootleggers 7.1, with [device_xiaomi_sapphire](https://github.com/ozturkmutlu65/device_xiaomi_sapphire) `lineage-20`, which picks it up by itself.
+
+- `MiuiCamera.apk` is the one of `lineage-24.0`, with the patches below.
+- The JNI libraries come from the Android 13 firmware of sweet (V14.0.8.0.TKFMIXM), as those of the APK need Android 15.
+- The patched `com.jigan.node.realtimebokeh.so` is in `vendor_xiaomi_sapphire`.
+- Not tested on a phone yet. What is listed as working below was tested on Android 17.
+- Git LFS is needed, `MiuiCamera.apk` has to be about 171 MB after a sync.
+
+The rest of this file is about `lineage-24.0`.
+
 ---
 
 ## Overview
