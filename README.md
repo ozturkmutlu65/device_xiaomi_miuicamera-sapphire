@@ -61,7 +61,7 @@ device_xiaomi_miuicamera-sapphire/
 ├── sepolicy/                   # SELinux policies for camera vendor components
 ├── extract-files.py            # Blob extraction and automated smali patch script
 ├── setup-makefiles.py          # Proprietary files scaffolding generator
-└── patches/                    # Chronological smali patches (0001–0020) applied to MiuiCamera.apk
+└── patches/                    # Chronological smali patches (0001–0021) applied to MiuiCamera.apk
 ```
 
 ---
@@ -92,6 +92,7 @@ All modifications to `MiuiCamera.apk` are tracked as clean, reproducible `git fo
 | **0018** | `MiuiCamera: Suppress masterCameraId lookup spam in preview callback` | Eliminates repetitive logcat spam caused by missing vendor metadata tags. |
 | **0019** | `MiuiCamera: Fix portrait bokeh blur and prevent capture hang` | Corrects portrait shot type to trigger dual-camera bokeh and handles optional depth maps. |
 | **0020** | `MiuiCamera: Enable offline watermark and filter rendering` | Routes watermarked shots through Skia/RenderEngine offline pipeline on Qualcomm bengal. |
+| **0021** | `MiuiCamera: Fix the crash on start on Android 13` | `Stream.toList()` came with Android 14, use `Collectors.toList()`. |
 
 ---
 
@@ -124,7 +125,7 @@ cd device/xiaomi/miuicamera-sapphire
 ./extract-files.py /path/to/sapphire_dump/out
 ```
 
-The script will unpack `MiuiCamera.apk`, sequentially apply all 20 patches in `patches/`, rebuild the APK with `apktool`, and place the resulting blobs into `vendor/xiaomi/miuicamera-sapphire`.
+The script will unpack `MiuiCamera.apk`, sequentially apply all 21 patches in `patches/`, rebuild the APK with `apktool`, and place the resulting blobs into `vendor/xiaomi/miuicamera-sapphire`.
 
 ---
 
